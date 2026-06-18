@@ -1,5 +1,5 @@
 #!/bin/bash
-set -eux
+set -eu
 
 export DEBIAN_FRONTEND=noninteractive
 
