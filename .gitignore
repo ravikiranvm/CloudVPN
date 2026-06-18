@@ -7,6 +7,9 @@ terraform.tfvars
 # AWS credentials
 .aws/
 
+# WireGuard client config (contains private key)
+wg-client.conf
+
 # IDE/editor files
 .idea/
 .vscode/

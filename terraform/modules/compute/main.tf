@@ -1,23 +1,39 @@
 
 # Create EC2 instance to use Wireguard
 
+data "aws_ami" "ubuntu" {
+    most_recent = true
+    owners      = ["099720109477"] # Canonical
+
+    filter {
+        name   = "name"
+        values = ["ubuntu/images/hvm-ssd*/ubuntu-jammy-22.04-amd64-server-*"]
+    }
+
+    filter {
+        name   = "virtualization-type"
+        values = ["hvm"]
+    }
+}
+
 resource "aws_instance" "wireguard_instance" {
-    ami = "ami-047126e50991d067b"
+    ami           = data.aws_ami.ubuntu.id
     instance_type = "t2.micro"
-    subnet_id = var.subnet_id
-    key_name = "CloudVPNInstanceKey"
+    subnet_id     = var.subnet_id
 
     iam_instance_profile = var.instance_profile_name
-    
-    #security_groups = [var.security_group_id] # security_groups is for classic ec2 and default vpc only
+
     vpc_security_group_ids = [var.security_group_id]
 
     associate_public_ip_address = true
 
-    # User Data (providing the port and endpoint dynamically)
+    user_data = templatefile("${path.module}/user_data.sh", {
+        bucket_name = var.bucket_name
+    })
 
-    user_data = file("${path.module}/user_data.sh")
-
+    tags = {
+        Name = "CloudVPN-WireGuard"
+    }
 }
 
 
