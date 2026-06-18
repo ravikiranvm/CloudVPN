@@ -13,3 +13,8 @@ variable instance_profile_name {
   description = "Instance profile to access s3"
   type = string
 }
+
+variable "bucket_name" {
+  description = "S3 bucket name where wg-client.conf is uploaded"
+  type        = string
+}

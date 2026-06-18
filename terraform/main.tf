@@ -2,11 +2,6 @@ provider "aws" {
     region = "ap-southeast-1"
 }
 
-# referencing the state module
-module "state" {
-    source = "./modules/state"
-}
-
 # referencing the VPC module
 
 module "vpc" {
@@ -26,6 +21,7 @@ module "compute" {
     subnet_id        = module.vpc.subnet_id
     security_group_id = module.security_group.security_group_id
     instance_profile_name = module.iam_role.instance_profile_name
+    bucket_name = module.storage.bucket_name
 
 }
 
@@ -53,7 +49,7 @@ resource "aws_iam_role_policy_attachment" "s3AccessToEC2" {
 # backend config for storing the state file in s3 bucket
 terraform {
     backend "s3" {
-        bucket = "cloudvpnstate31"
+        bucket = "cloudvpn-tfstate-548846591939"
         key = "CloudVPN/terraform.tfstate"
         region = "ap-southeast-1"
         encrypt = true

@@ -13,14 +13,6 @@ resource "aws_security_group" "wireguard_sg" {
         cidr_blocks = ["0.0.0.0/0"] # Open to all IPs
     }
 
-    #Allow inbound to SSH
-    ingress {
-        from_port = 22
-        to_port = 22
-        protocol = "tcp"
-        cidr_blocks = ["0.0.0.0/0"]
-    }
-
     # Allow all outbound traffic
     egress {
         from_port = 0

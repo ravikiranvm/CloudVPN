@@ -1,6 +1,12 @@
+provider "aws" {
+    region = "ap-southeast-1"
+}
+
+data "aws_caller_identity" "current" {}
+
 # configure s3 bucket for storing state file
 resource "aws_s3_bucket" "state" {
-    bucket = "cloudvpnstate31"
+    bucket = "cloudvpn-tfstate-${data.aws_caller_identity.current.account_id}"
 
     /*
     lifecycle {
